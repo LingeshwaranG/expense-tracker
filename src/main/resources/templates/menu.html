@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Expense Tracker - Menu</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <div th:if="${message}" class="success-box">
+        <p th:text="${message}"></p>
+    </div>
+    <h1>💰 Expense Tracker</h1>
+    <h2>Welcome Back!</h2>
+
+    <div class="menu-buttons">
+        <a th:href="@{/showNewExpenseForm}" class="menu-btn">➕ Add Expense</a><br>
+        <a th:href="@{/}" class="menu-btn">📋 View Expenses</a><br>
+        <a th:href="@{/summary}" class="menu-btn">📊 Monthly Summary</a><br>
+        <a th:href="@{/settings}" class="menu-btn">⚙️ Settings</a><br>
+        <a th:href="@{/login}" class="menu-btn logout">🚪 Logout</a>
+    </div>
+</div>
+
+</body>
+</html>

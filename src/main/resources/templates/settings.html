@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Settings - Create User</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="add-expense-body">
+
+<div class="expense-container">
+
+    <h1>Create New User</h1>
+
+    <form th:action="@{/createUser}" th:object="${user}" method="post" class="expense-form">
+
+        <label>Username</label>
+        <input type="text" th:field="*{username}" placeholder="Choose a username" required>
+
+        <label>Name</label>
+        <input type="text" th:field="*{name}" placeholder="Enter full name" required>
+
+        <label>Date of Birth</label>
+        <input type="date" th:field="*{dob}" required>
+
+        <label>Email</label>
+        <input type="email" th:field="*{email}" placeholder="Enter your email" required>
+
+        <label>Phone Number</label>
+        <input type="text" th:field="*{phone}" placeholder="Enter phone number" required>
+
+        <label>Password</label>
+        <input type="password" th:field="*{password}" placeholder="Enter password" required>
+
+        <button type="submit">✅ Create User</button>
+    </form>
+
+    <a th:href="@{/menu}" class="back-link">← Back to Menu</a>
+
+</div>
+
+</body>
+</html>

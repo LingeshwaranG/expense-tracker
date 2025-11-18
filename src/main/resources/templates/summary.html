@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Summary - Expense Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="expense-list-body">
+
+<div class="expense-list-container">
+    <h1>📊 Expense Summary</h1>
+
+    <!-- Filter form -->
+    <form th:action="@{/viewSummary}" method="get" class="summary-form" style="margin-bottom:20px; display:flex; gap:12px; align-items:flex-end;">
+        <div style="display:flex; flex-direction:column;">
+            <label for="startDate">From</label>
+            <input id="startDate" name="startDate" type="date"
+                   th:value="${startDate != null} ? ${startDate} : ${T(java.time.LocalDate).now().minusMonths(1)}" required>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+            <label for="endDate">To</label>
+            <input id="endDate" name="endDate" type="date"
+                   th:value="${endDate != null} ? ${endDate} : ${T(java.time.LocalDate).now()}" required>
+        </div>
+
+        <div style="display:flex; flex-direction:column;">
+            <label for="category">Category</label>
+            <select id="category" name="category">
+                <option th:value="All" th:selected="${category == null or category == 'All'}">All</option>
+                <option th:value="Food" th:selected="${category == 'Food'}">Food</option>
+                <option th:value="Transport" th:selected="${category == 'Transport'}">Transport</option>
+                <option th:value="Shopping" th:selected="${category == 'Shopping'}">Shopping</option>
+                <option th:value="Entertainment" th:selected="${category == 'Entertainment'}">Entertainment</option>
+                <option th:value="Bills" th:selected="${category == 'Bills'}">Bills</option>
+                <option th:value="Others" th:selected="${category == 'Others'}">Others</option>
+            </select>
+        </div>
+
+        <div style="display:flex; gap:8px;">
+            <button type="submit" class="btn add" style="align-self: center;">🔍 View</button>
+
+            <!-- Export Excel will call export endpoint with same params -->
+            <a th:href="@{/exportExcel(startDate=${startDate}, endDate=${endDate}, category=${category})}"
+               th:if="${startDate != null and endDate != null}"
+               class="btn back"
+               style="align-self: center; text-decoration:none;">
+                📥 Export Excel
+            </a>
+        </div>
+    </form>
+
+    <!-- Show selected filters -->
+    <div style="margin-bottom:12px; color:#555;">
+        <span th:if="${startDate != null and endDate != null}">
+            Showing results from <strong th:text="${startDate}"></strong> to <strong th:text="${endDate}"></strong>
+            <span th:text="' | Category: ' + (${category} == null ? 'All' : ${category})"></span>
+        </span>
+        <span th:if="${startDate == null}">
+            Select date range and click View.
+        </span>
+    </div>
+
+    <!-- Results table -->
+    <table class="expense-table" style="width:100%;">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title / Note</th>
+            <th>Category</th>
+            <th>Amount (₹)</th>
+            <th>Date</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="expense : ${filteredExpenses}">
+            <td th:text="${expense.id}">1</td>
+            <td th:text="${expense.title}">Sample</td>
+            <td th:text="${expense.category}">Food</td>
+            <td th:text="${#numbers.formatDecimal(expense.amount, 1, 2)}">100.00</td>
+            <td th:text="${expense.date}">2025-11-01</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p th:if="${#lists.isEmpty(filteredExpenses)}" class="empty" style="margin-top:18px;">
+        No expenses found for the selected range/category.
+    </p>
+
+    <div style="margin-top:18px; display:flex; gap:12px;">
+        <a th:href="@{/menu}" class="btn back">🏠 Back to Menu</a>
+        <a th:href="@{/showNewExpenseForm}" class="btn add">➕ Add Expense</a>
+    </div>
+</div>
+
+</body>
+</html>

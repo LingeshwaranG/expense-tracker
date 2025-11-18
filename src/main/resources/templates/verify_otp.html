@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Verify OTP</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-body">
+
+<div class="login-container">
+    <h1>Enter OTP</h1>
+
+    <!-- Masked email display -->
+    <p style="text-align:center; font-weight:bold;">
+        OTP sent to:
+        <span th:text="${maskedEmail}"></span>
+    </p>
+
+    <form th:action="@{/verify_otp}" method="post">
+
+        <!-- Correct: controller expects 'username', NOT email -->
+        <input type="hidden" name="username" th:value="${username}">
+
+        <input type="text" name="otp" placeholder="Enter OTP" required>
+        <button type="submit">Verify</button>
+    </form>
+
+    <p th:if="${error}" class="error">[[${error}]]</p>
+
+</div>
+
+</body>
+</html>
